@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <linearGradient id="obsidianBg" x1="10" y1="10" x2="246" y2="246" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D1222"/>
+      <stop offset="100%" stop-color="#181C38"/>
+    </linearGradient>
+    <radialGradient id="centerGlow" cx="128" cy="128" r="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#268FF5" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#268FF5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ringWhite" x1="48" y1="48" x2="152" y2="152" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0EEFF"/>
+    </linearGradient>
+    <linearGradient id="ringCyan" x1="104" y1="104" x2="208" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="prismGrad" x1="128" y1="108" x2="128" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Obsidian Squircle -->
+  <rect x="10" y="10" width="236" height="236" rx="56" fill="url(#obsidianBg)"/>
+  <rect x="10" y="10" width="236" height="236" rx="56" fill="url(#centerGlow)"/>
+  <rect x="11.5" y="11.5" width="233" height="233" rx="54.5" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
+
+  <!-- Exact 45° Symmetric Interlocking Open Arcs (center 102,102 & 154,154; R=46; 216° span) -->
+  <!-- Ring A: start angle -2.3562 - 1.88 = -4.2362 (cos=-0.4586, sin=0.8886), end angle -2.3562 + 1.88 = -0.4762 (cos=0.8886, sin=-0.4586) -->
+  <path d="M 142.9 80.9 A 46 46 0 1 0 80.9 142.9"
+        stroke="url(#ringWhite)" stroke-width="26" stroke-linecap="round"/>
+
+  <!-- Ring B: 180° rotational twin centered at (154,154) -->
+  <path d="M 113.1 175.1 A 46 46 0 1 0 175.1 113.1"
+        stroke="url(#ringCyan)" stroke-width="26" stroke-linecap="round"/>
+
+  <!-- Central Floating Consensus Prism -->
+  <rect x="111.5" y="111.5" width="33" height="33" rx="7" transform="rotate(45 128 128)" fill="url(#prismGrad)"/>
+</svg>

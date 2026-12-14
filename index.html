@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Debate — 跨工具多 AI 协作讨论助手</title>
+  <meta name="description" content="AI Debate 让 Codex、Claude Code、Kimi Code、Cursor、Antigravity 等多个 AI 工具协同讨论、互相评审、达成共识并高效落地。三个限时档位，单个注册码支持 2 台电脑，含 1 次换绑机会。" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- 顶部导航 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="AI Debate 首页">
+        <img src="assets/logo.svg" alt="AI Debate Logo" class="brand-logo" width="34" height="34" />
+        <div class="brand-text">
+          <span class="brand-name">AI Debate</span>
+          <span class="brand-tag">v1</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#features">产品亮点</a>
+        <a href="#workflow">使用体验</a>
+        <a href="#pricing">阶梯定价</a>
+        <a href="#purchase">扫码购买</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#purchase" class="btn btn-primary btn-sm">立即购买</a>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#features">产品亮点</a>
+      <a href="#workflow">使用体验</a>
+      <a href="#pricing">阶梯定价</a>
+      <a href="#purchase">扫码购买</a>
+      <a href="#purchase" class="btn btn-primary mobile-nav-cta">立即购买</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero 区域 -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Windows v1 正式版 · 跨工具多 AI 协作讨论</span>
+          </div>
+
+          <h1 class="hero-title">
+            让多个 AI 协同思辨
+            <span class="text-gradient">互相把关、达成共识、高效落地</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            告别单模型盲区与多窗口来回复制粘贴。<strong>AI Debate</strong> 将 Codex、Claude Code、Kimi Code、Cursor、Antigravity 等你常用的 AI 工具串联在一起，让它们像研发团队一样围绕真实问题展开讨论、查漏补缺，并把靠谱的方案直接落地。
+          </p>
+
+          <div class="hero-actions">
+            <a href="#purchase" class="btn btn-primary btn-lg">
+              <span>查看收款码与付款须知</span>
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M4.5 10h11m0 0-4.2-4.2M15.5 10l-4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#pricing" class="btn btn-secondary btn-lg">
+              <span>早鸟价 ¥89 起 · 查看三档价格</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-value">跨工具协作</span>
+              <span class="metric-label">主流 AI 自由组合</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">2 台电脑</span>
+              <span class="metric-label">单码额度 · 含 1 次换绑</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric-item">
+              <span class="metric-value">输入即用</span>
+              <span class="metric-label">填注册码立即可用</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 协作效果示意窗口（纯场景效果展示，不涉及任何实现细节） -->
+        <div class="hero-visual">
+          <div class="debate-window">
+            <div class="window-topbar">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="window-title">
+                <span id="demoSceneTitle">多 AI 协作讨论 · 架构方案评审</span>
+              </div>
+              <div class="window-badge" id="demoStatusBadge">共识已达成</div>
+            </div>
+
+            <div class="window-tabs" role="tablist" aria-label="典型使用场景">
+              <button type="button" class="window-tab is-active" role="tab" aria-selected="true" data-scenario="refactor">
+                方案设计与重构
+              </button>
+              <button type="button" class="window-tab" role="tab" aria-selected="false" data-scenario="review">
+                疑难排错与代码评审
+              </button>
+            </div>
+
+            <div class="debate-feed" id="debateFeed">
+              <article class="debate-msg">
+                <div class="msg-head">
+                  <span class="agent-pill agent-codex">Codex</span>
+                  <span class="verdict-badge tag-blue">初步方案</span>
+                  <span class="msg-round">第 1 轮</span>
+                </div>
+                <p>建议把鉴权刷新逻辑抽离到独立模块，并增加并发保护，避免高并发场景下重复触发刷新导致会话异常。</p>
+              </article>
+
+              <article class="debate-msg">
+                <div class="msg-head">
+                  <span class="agent-pill agent-claude">Claude Code</span>
+                  <span class="verdict-badge tag-rose">补充风险</span>
+                  <span class="msg-round">第 1 轮</span>
+                </div>
+                <p>思路合理，但需要补上超时保护与失败兜底。如果下游偶发超时，没有超时限制会拖慢整批并发请求。</p>
+              </article>
+
+              <article class="debate-msg">
+                <div class="msg-head">
+                  <span class="agent-pill agent-kimi">Kimi Code</span>
+                  <span class="verdict-badge tag-indigo">完善细节</span>
+                  <span class="msg-round">第 2 轮</span>
+                </div>
+                <p>已结合双方意见补充超时阈值、旧版本兼容方案与边界测试用例，确保改造过程平滑可控。</p>
+              </article>
+
+              <article class="debate-msg is-consensus">
+                <div class="msg-head">
+                  <span class="agent-pill agent-all">多方一致</span>
+                  <span class="verdict-badge tag-green">达成共识</span>
+                  <span class="msg-round">推进落地</span>
+                </div>
+                <p>各方已就最终方案达成一致，由指定 AI 按约定推进实施，大幅降低返工概率。</p>
+              </article>
+            </div>
+
+            <div class="window-footer">
+              <div class="status-indicator">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>多端自动衔接推进，告别手动搬运上下文</span>
+              </div>
+              <span class="scene-note">全程清晰可观战</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 适配生态条 -->
+      <div class="container">
+        <div class="tools-strip">
+          <span class="tools-label">自由搭配你日常使用的 AI 工具</span>
+          <div class="tools-list">
+            <span class="tool-chip">Codex</span>
+            <span class="tool-chip">Claude Code</span>
+            <span class="tool-chip">Kimi Code</span>
+            <span class="tool-chip">Cursor</span>
+            <span class="tool-chip">Antigravity</span>
+            <span class="tool-chip">更多主流 AI 工具</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 产品亮点 -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">WHY AI DEBATE</span>
+          <h2 class="section-title">为什么选择 AI Debate</h2>
+          <p class="section-desc">
+            一个 AI 难免有思维盲区，手动在多个窗口来回复制粘贴又费时费力。AI Debate 让多个 AI 像真正的工程团队一样高效协作。
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon icon-cyan">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M8 7h8M6 12h12M9 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="5" cy="7" r="2" stroke="currentColor" stroke-width="1.8"/>
+                <circle cx="19" cy="17" r="2" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <h3>跨工具、跨模型自由组合</h3>
+            <p>不锁定单一平台或模型，将你手头不同 AI 编程工具的优势结合起来，让擅长架构的与擅长细节审查的互相配合。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-mint">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M12 3 4 7v5c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V7l-8-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>互相审视，显著减少踩坑</h3>
+            <p>多个 AI 围绕同一目标独立思考、互相挑刺与修正，把隐患拦截在动手改代码之前，减少单一模型的幻觉与遗漏。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-indigo">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+              </svg>
+            </div>
+            <h3>自动衔接，告别复制粘贴</h3>
+            <p>不用再充当多个聊天窗口之间的“传话筒”。发起需求后，多个 AI 有序接力推进讨论，省心省力更省额度。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-cyan">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <rect x="3" y="4" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M8 20h8M12 17v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>可视化观战，进度一目了然</h3>
+            <p>清爽的桌面界面实时呈现各方观点、分歧焦点与讨论进展，核心决策过程清清楚楚，复盘有据可查。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-mint">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>随时介入，掌控最终方向</h3>
+            <p>讨论过程中你可以随时补充业务约束、纠正跑偏方向或直接拍板定案，既发挥 AI 集体智慧，又始终由你做主。</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon icon-indigo">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M5 12h14m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>讨论到落地一气呵成</h3>
+            <p>不只停留在纸上谈兵。多个 AI 达成一致后，可直接由指定 AI 推进改动并进行二次复查，形成高质量交付闭环。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 使用体验 -->
+    <section class="section section-alt" id="workflow">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">EXPERIENCE</span>
+          <h2 class="section-title">三步开启多 AI 深度协作</h2>
+          <p class="section-desc">
+            无需繁琐折腾，保持你原有的开发习惯，几分钟即可体验多 AI 协同讨论与评审。
+          </p>
+        </div>
+
+        <div class="steps-grid steps-3">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>输入注册码快速启用</h3>
+            <p>打开软件直接输入注册码完成激活，按引导一键接入你日常使用的各类 AI 工具。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>提出议题并召集 AI</h3>
+            <p>用自然语言说清你的任务目标与参与角色，通知多个 AI 工具同时加入讨论。</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>观战收敛并收获成果</h3>
+            <p>多个 AI 自动展开碰撞、完善方案并达成一致，你只需关键时刻把关，坐享更稳妥的交付结果。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 阶梯定价 -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">PRICING SCHEDULE</span>
+          <h2 class="section-title">三个时间档位 · 一次买断 v1.x 版本</h2>
+          <p class="section-desc">
+            以下三个档位均为<strong>单个注册码</strong>价格。每个注册码默认支持 <strong>2 台电脑</strong>，含 <strong>1 次换绑设备机会</strong>；如需更多设备支持，需购买更多注册码。
+          </p>
+        </div>
+
+        <!-- 动态阶段状态横幅 -->
+        <div class="stage-banner" id="stageBanner">
+          <div class="stage-banner-left">
+            <span class="stage-pill" id="currentStagePill">当前阶段：早鸟价</span>
+            <span class="stage-summary" id="currentStageSummary">早鸟价 ¥89 限时开放中（12月20日 12:00 截止）</span>
+          </div>
+          <div class="stage-countdown" id="stageCountdownWrap">
+            <span class="countdown-label" id="countdownLabel">距早鸟价截止</span>
+            <strong class="countdown-value" id="countdownValue">--天 --:--:--</strong>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- 早鸟价 -->
+          <article class="price-card" id="tier-early" data-tier="early">
+            <div class="price-card-top">
+              <div class="price-name-row">
+                <h3>早鸟价</h3>
+                <span class="tier-status" data-status-for="early">限时开放</span>
+              </div>
+              <p class="tier-period">限时一周 · 12月20日 12:00 截止</p>
+            </div>
+
+            <div class="price-amount">
+              <span class="currency">¥</span>
+              <span class="amount">89</span>
+              <span class="unit">/ 个注册码</span>
+            </div>
+
+            <ul class="price-features">
+              <li>单个 AI Debate v1 正式版注册码</li>
+              <li><strong>默认支持 2 台电脑</strong></li>
+              <li><strong>含 1 次换绑设备机会</strong></li>
+              <li>覆盖 v1.x 版本更新</li>
+              <li>软件内输入注册码即可使用</li>
+            </ul>
+
+            <a href="#purchase" class="btn btn-primary btn-block price-cta" data-cta-for="early">
+              以早鸟价 ¥89 扫码购买
+            </a>
+          </article>
+
+          <!-- 首发价 -->
+          <article class="price-card" id="tier-launch" data-tier="launch">
+            <div class="price-card-top">
+              <div class="price-name-row">
+                <h3>首发价</h3>
+                <span class="tier-status" data-status-for="launch">下一阶段</span>
+              </div>
+              <p class="tier-period">限时一周 · 12月27日 12:00 截止</p>
+            </div>
+
+            <div class="price-amount">
+              <span class="currency">¥</span>
+              <span class="amount">99</span>
+              <span class="unit">/ 个注册码</span>
+            </div>
+
+            <ul class="price-features">
+              <li>单个 AI Debate v1 正式版注册码</li>
+              <li><strong>默认支持 2 台电脑</strong></li>
+              <li><strong>含 1 次换绑设备机会</strong></li>
+              <li>覆盖 v1.x 版本更新</li>
+              <li>软件内输入注册码即可使用</li>
+            </ul>
+
+            <a href="#purchase" class="btn btn-secondary btn-block price-cta" data-cta-for="launch">
+              12月20日 12:00 开启
+            </a>
+          </article>
+
+          <!-- 日常价 -->
+          <article class="price-card" id="tier-regular" data-tier="regular">
+            <div class="price-card-top">
+              <div class="price-name-row">
+                <h3>日常价</h3>
+                <span class="tier-status" data-status-for="regular">日常最低价</span>
+              </div>
+              <p class="tier-period">首发期结束后长期执行</p>
+            </div>
+
+            <div class="price-amount">
+              <span class="currency">¥</span>
+              <span class="amount">129</span>
+              <span class="unit">/ 个注册码</span>
+            </div>
+
+            <ul class="price-features">
+              <li>单个 AI Debate v1 正式版注册码</li>
+              <li><strong>默认支持 2 台电脑</strong></li>
+              <li><strong>含 1 次换绑设备机会</strong></li>
+              <li>覆盖 v1.x 版本更新</li>
+              <li>软件内输入注册码即可使用</li>
+            </ul>
+
+            <a href="#purchase" class="btn btn-secondary btn-block price-cta" data-cta-for="regular">
+              12月27日 12:00 后执行
+            </a>
+          </article>
+        </div>
+
+        <p class="pricing-footnote">
+          说明：所有价格均对应 1 个注册码（默认 2 台电脑 + 1 次换绑机会）；如需在更多设备上使用，需购买更多注册码。
+        </p>
+      </div>
+    </section>
+
+    <!-- 扫码购买与转账须知（核心区域） -->
+    <section class="section section-purchase" id="purchase">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">PURCHASE &amp; PAYMENT NOTICE</span>
+          <h2 class="section-title">扫码购买与转账必读须知</h2>
+          <p class="section-desc">
+            请先查看下方转账备注要求，再使用微信或支付宝扫码付款。核对收款后，注册码将发送到您备注的邮箱，在软件中输入即可使用。
+          </p>
+        </div>
+
+        <!-- 醒目付款须知卡片 -->
+        <div class="notice-box" role="region" aria-label="转账付款必读须知">
+          <div class="notice-header">
+            <div class="notice-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                <path d="M12 9v4.5m0 3.5h.01M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3>付款前必读：转账时务必填写备注</h3>
+              <p>注册码将发送到您备注的邮箱，请务必核对清楚，不要漏填或填错。</p>
+            </div>
+          </div>
+
+          <div class="notice-rules">
+            <div class="rule-item">
+              <span class="rule-badge">必填 1</span>
+              <div>
+                <strong>备注产品名：<code>ai debate</code></strong>
+                <p>方便准确核对您的购买项目，避免与其他收款混淆。</p>
+              </div>
+            </div>
+            <div class="rule-item">
+              <span class="rule-badge">必填 2</span>
+              <div>
+                <strong>备注真实可接收邮件的邮箱</strong>
+                <p>请填写您本人真实可用、能正常收信的邮箱，注册码将直接发送至此邮箱。</p>
+              </div>
+            </div>
+            <div class="rule-item">
+              <span class="rule-badge">金额核对</span>
+              <div>
+                <strong>按当前档位金额付款（<span id="purchasePriceHint">早鸟价 ¥89</span>）</strong>
+                <p>早鸟价 ¥89（12月20日 12:00 截止）、首发价 ¥99（12月27日 12:00 截止）、日常价 ¥129。需要多套注册码请按对应倍数转账。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 交互式转账备注生成与一键复制助手 -->
+          <div class="remark-helper">
+            <div class="remark-helper-head">
+              <label for="buyerEmailInput">转账备注快捷生成（输入邮箱一键复制，转账时直接粘贴）</label>
+              <span class="remark-example">示例格式：<code>ai debate yourname@example.com</code></span>
+            </div>
+
+            <div class="remark-controls">
+              <input
+                type="email"
+                id="buyerEmailInput"
+                class="email-input"
+                placeholder="输入您真实可接收邮件的邮箱，例如 name@qq.com"
+                autocomplete="email"
+                spellcheck="false"
+              />
+              <button type="button" class="btn btn-primary copy-btn" id="copyRemarkBtn">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <rect x="7" y="7" width="9" height="9" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M13 7V5.8A1.8 1.8 0 0 0 11.2 4H5.8A1.8 1.8 0 0 0 4 5.8v5.4A1.8 1.8 0 0 0 5.8 13H7" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+                <span>一键复制备注</span>
+              </button>
+            </div>
+
+            <div class="remark-preview-row">
+              <span class="preview-label">即将复制的转账备注：</span>
+              <code class="preview-code" id="remarkPreview">ai debate 你的真实邮箱@example.com</code>
+              <span class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 微信 & 支付宝双收款码 -->
+        <div class="pay-grid">
+          <!-- 微信支付 -->
+          <article class="pay-card pay-wechat">
+            <div class="pay-card-header">
+              <div class="pay-brand">
+                <span class="pay-logo wechat-bg" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                    <path d="M9.5 4C5.36 4 2 6.84 2 10.35c0 2 1.1 3.78 2.82 4.94l-.72 2.16 2.52-1.26c.9.25 1.87.39 2.88.39.32 0 .64-.02.95-.05a5.64 5.64 0 0 1-.27-1.73c0-3.23 3.04-5.85 6.8-5.85.26 0 .52.01.77.04C16.95 6.13 13.55 4 9.5 4Zm-2.6 5.1a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm5.2 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2ZM22 14.8c0-2.76-2.69-5-6-5s-6 2.24-6 5 2.69 5 6 5c.71 0 1.4-.1 2.04-.29l1.96.99-.54-1.64C21.02 17.92 22 16.46 22 14.8Zm-8-1a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7Zm4 0a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7Z"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>微信支付</h3>
+                  <p>使用微信「扫一扫」付款</p>
+                </div>
+              </div>
+              <span class="pay-tag wechat-tag">WeChat Pay</span>
+            </div>
+
+            <button type="button" class="qr-frame" data-zoom-src="assets/wechat-pay.png" data-zoom-title="微信收款码 — 转账请备注 ai debate + 真实接收邮箱" aria-label="点击放大微信收款码">
+              <img src="assets/wechat-pay.png" alt="AI Debate 微信收款码" loading="eager" />
+              <span class="qr-zoom-hint">点击放大二维码</span>
+            </button>
+
+            <div class="pay-card-foot">
+              <div class="pay-reminder">
+                转账时请点击「添加付款备注」，填写：<strong>ai debate + 真实可接收邮箱</strong>
+              </div>
+            </div>
+          </article>
+
+          <!-- 支付宝 -->
+          <article class="pay-card pay-alipay">
+            <div class="pay-card-header">
+              <div class="pay-brand">
+                <span class="pay-logo alipay-bg" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                    <path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm8.3 5.2V6.6h-1.8v1.6H7.6v1.4h3.9v1.3H8.3v1.3h5.1c-.45 1.07-1.08 2.02-1.86 2.81-1.15-.45-2.32-.74-3.36-.74-1.56 0-2.66.76-2.66 2.05 0 1.24 1.06 2.07 2.66 2.07 1.66 0 3.16-.75 4.44-2.06 1.53.68 3.22 1.49 5.04 2.41l.8-1.53c-1.59-.76-3.16-1.46-4.63-2.07.94-1.13 1.67-2.46 2.13-3.98h1.9V9.6h-3.9V8.2h-.2Zm-5.12 8.78c-.85 0-1.38-.36-1.38-.92 0-.58.57-.95 1.48-.95.78 0 1.68.22 2.6.56-.88.85-1.82 1.31-2.7 1.31Z"/>
+                  </svg>
+                </span>
+                <div>
+                  <h3>支付宝</h3>
+                  <p>使用支付宝「扫一扫」付款</p>
+                </div>
+              </div>
+              <span class="pay-tag alipay-tag">Alipay</span>
+            </div>
+
+            <button type="button" class="qr-frame" data-zoom-src="assets/alipay.jpg" data-zoom-title="支付宝收款码 — 转账请备注 ai debate + 真实接收邮箱" aria-label="点击放大支付宝收款码">
+              <img src="assets/alipay.jpg" alt="AI Debate 支付宝收款码" loading="eager" />
+              <span class="qr-zoom-hint">点击放大二维码</span>
+            </button>
+
+            <div class="pay-card-foot">
+              <div class="pay-reminder">
+                转账时请点击「添加备注」，填写：<strong>ai debate + 真实可接收邮箱</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- 极简购码与使用流程 -->
+        <div class="delivery-flow">
+          <div class="delivery-step">
+            <span class="delivery-index">1</span>
+            <span>扫码付款并备注 <code>ai debate</code> + 真实邮箱</span>
+          </div>
+          <span class="delivery-arrow" aria-hidden="true">→</span>
+          <div class="delivery-step">
+            <span class="delivery-index">2</span>
+            <span>邮件查收专属注册码</span>
+          </div>
+          <span class="delivery-arrow" aria-hidden="true">→</span>
+          <div class="delivery-step">
+            <span class="delivery-index">3</span>
+            <span>打开软件直接输入注册码即可使用</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="AI Debate" width="26" height="26" />
+        <span><strong>AI Debate</strong> · 跨工具多 AI 协作讨论助手</span>
+      </div>
+      <p class="footer-note">
+        转账请务必备注 <code>ai debate</code> 及真实可接收邮件的邮箱 · © 2026 AI Debate
+      </p>
+    </div>
+  </footer>
+
+  <!-- 二维码放大弹窗 -->
+  <div class="qr-modal" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="qr-modal-backdrop" id="qrModalBackdrop"></div>
+    <div class="qr-modal-dialog">
+      <div class="qr-modal-head">
+        <h3 id="qrModalTitle">收款码</h3>
+        <button type="button" class="qr-modal-close" id="qrModalClose" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div class="qr-modal-body">
+        <img id="qrModalImg" alt="放大收款码" />
+      </div>
+      <p class="qr-modal-tip">
+        转账请务必备注：<strong>ai debate + 您的真实可接收邮箱</strong>
+      </p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
