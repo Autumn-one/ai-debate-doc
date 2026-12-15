@@ -264,59 +264,31 @@
   updatePricingStage();
   window.setInterval(updatePricingStage, 1000);
 
-  // 4. 转账备注实时预览与一键复制
-  const emailInput = document.getElementById("buyerEmailInput");
-  const remarkPreview = document.getElementById("remarkPreview");
-  const copyRemarkBtn = document.getElementById("copyRemarkBtn");
-  const copyFeedback = document.getElementById("copyFeedback");
-  let feedbackTimer = null;
+  // 4. 联系 QQ 一键复制
+  const copyQqBtn = document.getElementById("copyQqBtn");
+  const qqCopyFeedback = document.getElementById("qqCopyFeedback");
+  let qqFeedbackTimer = null;
 
-  function buildRemarkText() {
-    const raw = (emailInput ? emailInput.value : "").trim();
-    return raw ? `ai debate ${raw}` : "ai debate 你的真实邮箱@example.com";
+  function showQqFeedback(text) {
+    if (!qqCopyFeedback) return;
+    qqCopyFeedback.textContent = text;
+    if (qqFeedbackTimer) window.clearTimeout(qqFeedbackTimer);
+    qqFeedbackTimer = window.setTimeout(() => {
+      qqCopyFeedback.textContent = "";
+    }, 3500);
   }
 
-  function showFeedback(text, isWarn = false) {
-    if (!copyFeedback) return;
-    copyFeedback.textContent = text;
-    copyFeedback.classList.toggle("is-warn", isWarn);
-    if (feedbackTimer) window.clearTimeout(feedbackTimer);
-    feedbackTimer = window.setTimeout(() => {
-      copyFeedback.textContent = "";
-      copyFeedback.classList.remove("is-warn");
-    }, 4500);
-  }
+  if (copyQqBtn) {
+    copyQqBtn.addEventListener("click", async () => {
+      const qq = (copyQqBtn.getAttribute("data-copy-qq") || "").trim();
+      if (!qq) return;
 
-  if (emailInput && remarkPreview) {
-    emailInput.addEventListener("input", () => {
-      remarkPreview.textContent = buildRemarkText();
-    });
-  }
-
-  if (copyRemarkBtn) {
-    copyRemarkBtn.addEventListener("click", async () => {
-      const email = (emailInput ? emailInput.value : "").trim();
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-      if (!email) {
-        showFeedback("请先输入您真实可接收邮件的邮箱，再复制备注", true);
-        if (emailInput) emailInput.focus();
-        return;
-      }
-
-      if (!emailPattern.test(email)) {
-        showFeedback("邮箱格式似乎不正确，请检查是否包含 @ 和完整域名", true);
-        if (emailInput) emailInput.focus();
-        return;
-      }
-
-      const remark = `ai debate ${email}`;
       try {
-        await navigator.clipboard.writeText(remark);
-        showFeedback("已复制备注！扫码付款时直接粘贴到转账备注即可");
+        await navigator.clipboard.writeText(qq);
+        showQqFeedback(`已复制 QQ 号：${qq}`);
       } catch {
         const temp = document.createElement("textarea");
-        temp.value = remark;
+        temp.value = qq;
         temp.setAttribute("readonly", "");
         temp.style.position = "fixed";
         temp.style.opacity = "0";
@@ -324,7 +296,7 @@
         temp.select();
         document.execCommand("copy");
         document.body.removeChild(temp);
-        showFeedback("已复制备注！扫码付款时直接粘贴到转账备注即可");
+        showQqFeedback(`已复制 QQ 号：${qq}`);
       }
     });
   }
