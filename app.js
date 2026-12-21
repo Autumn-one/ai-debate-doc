@@ -157,11 +157,9 @@
   });
 
   // 3. 阶梯价格动态状态与北京时间倒计时
-  const EARLY_END = new Date("2026-12-20T12:00:00+08:00").getTime();
   const LAUNCH_END = new Date("2026-12-27T12:00:00+08:00").getTime();
 
   const tierCards = {
-    early: document.getElementById("tier-early"),
     launch: document.getElementById("tier-launch"),
     regular: document.getElementById("tier-regular")
   };
@@ -172,6 +170,7 @@
   const countdownLabel = document.getElementById("countdownLabel");
   const countdownValue = document.getElementById("countdownValue");
   const purchasePriceHint = document.getElementById("purchasePriceHint");
+  const heroPricingBtnText = document.getElementById("heroPricingBtnText");
 
   function pad(num) {
     return String(num).padStart(2, "0");
@@ -188,14 +187,12 @@
 
   function setTierState(activeKey, endedKeys) {
     const labels = {
-      early: { active: "当前开放", upcoming: "即将开启", ended: "已截止" },
-      launch: { active: "当前开放", upcoming: "下一阶段", ended: "已截止" },
+      launch: { active: "当前开放", upcoming: "即将开启", ended: "已截止" },
       regular: { active: "当前执行价", upcoming: "日常最低价", ended: "已截止" }
     };
 
     const ctaTexts = {
-      early: { active: "以早鸟价 ¥89 扫码购买", inactive: "早鸟期已截止" },
-      launch: { active: "以首发价 ¥99 扫码购买", upcoming: "12月20日 12:00 开启", ended: "首发期已截止" },
+      launch: { active: "以首发价 ¥99 扫码购买", ended: "首发期已截止" },
       regular: { active: "以日常价 ¥129 扫码购买", upcoming: "12月27日 12:00 后执行" }
     };
 
@@ -236,27 +233,21 @@
   function updatePricingStage() {
     const now = Date.now();
 
-    if (now < EARLY_END) {
-      setTierState("early", []);
-      if (currentStagePill) currentStagePill.textContent = "当前阶段：早鸟价";
-      if (currentStageSummary) currentStageSummary.textContent = "早鸟价 ¥89 限时开放中（12月20日 12:00 截止）";
-      if (purchasePriceHint) purchasePriceHint.textContent = "早鸟价 ¥89";
-      if (countdownWrap) countdownWrap.hidden = false;
-      if (countdownLabel) countdownLabel.textContent = "距早鸟价截止";
-      if (countdownValue) countdownValue.textContent = formatRemain(EARLY_END - now);
-    } else if (now < LAUNCH_END) {
-      setTierState("launch", ["early"]);
+    if (now < LAUNCH_END) {
+      setTierState("launch", []);
       if (currentStagePill) currentStagePill.textContent = "当前阶段：首发价";
       if (currentStageSummary) currentStageSummary.textContent = "首发价 ¥99 限时开放中（12月27日 12:00 截止）";
       if (purchasePriceHint) purchasePriceHint.textContent = "首发价 ¥99";
+      if (heroPricingBtnText) heroPricingBtnText.textContent = "首发价 ¥99 · 查看价格方案";
       if (countdownWrap) countdownWrap.hidden = false;
       if (countdownLabel) countdownLabel.textContent = "距首发价截止";
       if (countdownValue) countdownValue.textContent = formatRemain(LAUNCH_END - now);
     } else {
-      setTierState("regular", ["early", "launch"]);
+      setTierState("regular", ["launch"]);
       if (currentStagePill) currentStagePill.textContent = "当前阶段：日常价";
       if (currentStageSummary) currentStageSummary.textContent = "日常价 ¥129（单个注册码 · 默认 2 台电脑 · 含 1 次换绑）";
       if (purchasePriceHint) purchasePriceHint.textContent = "日常价 ¥129";
+      if (heroPricingBtnText) heroPricingBtnText.textContent = "日常价 ¥129 · 查看价格方案";
       if (countdownWrap) countdownWrap.hidden = true;
     }
   }

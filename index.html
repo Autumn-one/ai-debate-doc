@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Debate — 跨工具多 AI 协作讨论助手</title>
-  <meta name="description" content="AI Debate 让 Codex、Claude Code、Kimi Code、Cursor、Antigravity 等多个 AI 工具协同讨论、互相评审、达成共识并高效落地。三个限时档位，单个注册码支持 2 台电脑，含 1 次换绑机会。" />
+  <meta name="description" content="AI Debate 让 Codex、Claude Code、Kimi Code、Cursor、Antigravity 等多个 AI 工具协同讨论、互相评审、达成共识并高效落地。限时首发价与日常价两档透明定价，单个注册码支持 2 台电脑，含 1 次换绑机会。" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -80,7 +80,7 @@
               </svg>
             </a>
             <a href="#pricing" class="btn btn-secondary btn-lg">
-              <span>早鸟价 ¥89 起 · 查看三档价格</span>
+              <span id="heroPricingBtnText">首发价 ¥99 · 查看价格方案</span>
             </a>
           </div>
 
@@ -305,60 +305,31 @@
       <div class="container">
         <div class="section-head">
           <span class="section-kicker">PRICING SCHEDULE</span>
-          <h2 class="section-title">三个时间档位 · 一次买断 v1.x 版本</h2>
+          <h2 class="section-title">两个时间档位 · 一次买断 v1.x 版本</h2>
           <p class="section-desc">
-            以下三个档位均为<strong>单个注册码</strong>价格。每个注册码默认支持 <strong>2 台电脑</strong>，含 <strong>1 次换绑设备机会</strong>；如需更多设备支持，需购买更多注册码。
+            以下两个档位均为<strong>单个注册码</strong>价格。每个注册码默认支持 <strong>2 台电脑</strong>，含 <strong>1 次换绑设备机会</strong>；如需更多设备支持，需购买更多注册码。
           </p>
         </div>
 
         <!-- 动态阶段状态横幅 -->
         <div class="stage-banner" id="stageBanner">
           <div class="stage-banner-left">
-            <span class="stage-pill" id="currentStagePill">当前阶段：早鸟价</span>
-            <span class="stage-summary" id="currentStageSummary">早鸟价 ¥89 限时开放中（12月20日 12:00 截止）</span>
+            <span class="stage-pill" id="currentStagePill">当前阶段：首发价</span>
+            <span class="stage-summary" id="currentStageSummary">首发价 ¥99 限时开放中（12月27日 12:00 截止）</span>
           </div>
           <div class="stage-countdown" id="stageCountdownWrap">
-            <span class="countdown-label" id="countdownLabel">距早鸟价截止</span>
+            <span class="countdown-label" id="countdownLabel">距首发价截止</span>
             <strong class="countdown-value" id="countdownValue">--天 --:--:--</strong>
           </div>
         </div>
 
         <div class="pricing-grid">
-          <!-- 早鸟价 -->
-          <article class="price-card" id="tier-early" data-tier="early">
-            <div class="price-card-top">
-              <div class="price-name-row">
-                <h3>早鸟价</h3>
-                <span class="tier-status" data-status-for="early">限时开放</span>
-              </div>
-              <p class="tier-period">限时一周 · 12月20日 12:00 截止</p>
-            </div>
-
-            <div class="price-amount">
-              <span class="currency">¥</span>
-              <span class="amount">89</span>
-              <span class="unit">/ 个注册码</span>
-            </div>
-
-            <ul class="price-features">
-              <li>单个 AI Debate v1 正式版注册码</li>
-              <li><strong>默认支持 2 台电脑</strong></li>
-              <li><strong>含 1 次换绑设备机会</strong></li>
-              <li>覆盖 v1.x 版本更新</li>
-              <li>软件内输入注册码即可使用</li>
-            </ul>
-
-            <a href="#purchase" class="btn btn-primary btn-block price-cta" data-cta-for="early">
-              以早鸟价 ¥89 扫码购买
-            </a>
-          </article>
-
           <!-- 首发价 -->
-          <article class="price-card" id="tier-launch" data-tier="launch">
+          <article class="price-card is-current" id="tier-launch" data-tier="launch">
             <div class="price-card-top">
               <div class="price-name-row">
                 <h3>首发价</h3>
-                <span class="tier-status" data-status-for="launch">下一阶段</span>
+                <span class="tier-status" data-status-for="launch">当前开放</span>
               </div>
               <p class="tier-period">限时一周 · 12月27日 12:00 截止</p>
             </div>
@@ -377,8 +348,8 @@
               <li>软件内输入注册码即可使用</li>
             </ul>
 
-            <a href="#purchase" class="btn btn-secondary btn-block price-cta" data-cta-for="launch">
-              12月20日 12:00 开启
+            <a href="#purchase" class="btn btn-primary btn-block price-cta" data-cta-for="launch">
+              以首发价 ¥99 扫码购买
             </a>
           </article>
 
@@ -461,8 +432,8 @@
             <div class="rule-item">
               <span class="rule-badge">金额核对</span>
               <div>
-                <strong>按当前档位金额付款（<span id="purchasePriceHint">早鸟价 ¥89</span>）</strong>
-                <p>早鸟价 ¥89（12月20日 12:00 截止）、首发价 ¥99（12月27日 12:00 截止）、日常价 ¥129。需要多套注册码请按对应倍数转账。</p>
+                <strong>按当前档位金额付款（<span id="purchasePriceHint">首发价 ¥99</span>）</strong>
+                <p>首发价 ¥99（12月27日 12:00 截止）、日常价 ¥129。需要多套注册码请按对应倍数转账。</p>
               </div>
             </div>
           </div>
