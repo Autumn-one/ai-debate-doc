@@ -823,67 +823,11 @@ a {
   color: var(--text-secondary);
 }
 
-/* 阶梯定价 */
-.stage-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
-  padding: 16px 22px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 100%);
-  border: 1px solid #bfdbfe;
-  margin-bottom: 28px;
-}
-
-.stage-banner-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.stage-pill {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #ffffff;
-  background: linear-gradient(135deg, #0284c7, #2563eb);
-  padding: 4px 12px;
-  border-radius: 999px;
-}
-
-.stage-summary {
-  font-size: 0.96rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.stage-countdown {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 14px;
-  border-radius: 10px;
-  background: #ffffff;
-  border: 1px solid #cbd5e1;
-}
-
-.countdown-label {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.countdown-value {
-  font-family: "JetBrains Mono", Consolas, monospace;
-  font-size: 0.95rem;
-  color: #0284c7;
-}
-
+/* 价格方案 */
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: minmax(0, 520px);
+  justify-content: center;
   align-items: stretch;
 }
 
@@ -902,11 +846,6 @@ a {
   background: linear-gradient(180deg, #f8fbff 0%, #ffffff 42%);
   border: 2px solid #2563eb;
   box-shadow: 0 20px 44px rgba(37, 99, 235, 0.14);
-  transform: translateY(-4px);
-}
-
-.price-card.is-ended {
-  opacity: 0.62;
 }
 
 .price-name-row {
@@ -938,11 +877,6 @@ a {
   background: #ecfdf5;
   color: #047857;
   border-color: #a7f3d0;
-}
-
-.price-card.is-ended .tier-status {
-  background: #f1f5f9;
-  color: var(--text-muted);
 }
 
 .tier-period {
@@ -1517,7 +1451,6 @@ a {
   }
 
   .features-grid,
-  .pricing-grid,
   .notice-rules {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1549,7 +1482,6 @@ a {
   .features-grid,
   .steps-grid,
   .steps-grid.steps-3,
-  .pricing-grid,
   .notice-rules,
   .pay-grid {
     grid-template-columns: 1fr;
@@ -1600,9 +1532,5 @@ a {
 
   .hero-actions .btn {
     width: 100%;
-  }
-
-  .price-card.is-current {
-    transform: none;
   }
 }

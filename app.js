@@ -156,106 +156,7 @@
     });
   });
 
-  // 3. 阶梯价格动态状态与北京时间倒计时
-  const LAUNCH_END = new Date("2026-12-27T12:00:00+08:00").getTime();
-
-  const tierCards = {
-    launch: document.getElementById("tier-launch"),
-    regular: document.getElementById("tier-regular")
-  };
-
-  const currentStagePill = document.getElementById("currentStagePill");
-  const currentStageSummary = document.getElementById("currentStageSummary");
-  const countdownWrap = document.getElementById("stageCountdownWrap");
-  const countdownLabel = document.getElementById("countdownLabel");
-  const countdownValue = document.getElementById("countdownValue");
-  const purchasePriceHint = document.getElementById("purchasePriceHint");
-  const heroPricingBtnText = document.getElementById("heroPricingBtnText");
-
-  function pad(num) {
-    return String(num).padStart(2, "0");
-  }
-
-  function formatRemain(ms) {
-    const totalSec = Math.max(0, Math.floor(ms / 1000));
-    const days = Math.floor(totalSec / 86400);
-    const hours = Math.floor((totalSec % 86400) / 3600);
-    const mins = Math.floor((totalSec % 3600) / 60);
-    const secs = totalSec % 60;
-    return `${days}天 ${pad(hours)}:${pad(mins)}:${pad(secs)}`;
-  }
-
-  function setTierState(activeKey, endedKeys) {
-    const labels = {
-      launch: { active: "当前开放", upcoming: "即将开启", ended: "已截止" },
-      regular: { active: "当前执行价", upcoming: "日常最低价", ended: "已截止" }
-    };
-
-    const ctaTexts = {
-      launch: { active: "以首发价 ¥99 扫码购买", ended: "首发期已截止" },
-      regular: { active: "以日常价 ¥129 扫码购买", upcoming: "12月27日 12:00 后执行" }
-    };
-
-    Object.entries(tierCards).forEach(([key, card]) => {
-      if (!card) return;
-      const isCurrent = key === activeKey;
-      const isEnded = endedKeys.includes(key);
-
-      card.classList.toggle("is-current", isCurrent);
-      card.classList.toggle("is-ended", isEnded);
-
-      const statusEl = card.querySelector(`[data-status-for="${key}"]`);
-      const ctaEl = card.querySelector(`[data-cta-for="${key}"]`);
-
-      if (statusEl) {
-        statusEl.textContent = isCurrent
-          ? labels[key].active
-          : isEnded
-            ? labels[key].ended
-            : labels[key].upcoming;
-      }
-
-      if (ctaEl) {
-        ctaEl.classList.toggle("btn-primary", isCurrent);
-        ctaEl.classList.toggle("btn-secondary", !isCurrent);
-
-        if (isCurrent) {
-          ctaEl.textContent = ctaTexts[key].active;
-        } else if (isEnded) {
-          ctaEl.textContent = ctaTexts[key].ended || ctaTexts[key].inactive;
-        } else {
-          ctaEl.textContent = ctaTexts[key].upcoming || "查看扫码付款";
-        }
-      }
-    });
-  }
-
-  function updatePricingStage() {
-    const now = Date.now();
-
-    if (now < LAUNCH_END) {
-      setTierState("launch", []);
-      if (currentStagePill) currentStagePill.textContent = "当前阶段：首发价";
-      if (currentStageSummary) currentStageSummary.textContent = "首发价 ¥99 限时开放中（12月27日 12:00 截止）";
-      if (purchasePriceHint) purchasePriceHint.textContent = "首发价 ¥99";
-      if (heroPricingBtnText) heroPricingBtnText.textContent = "首发价 ¥99 · 查看价格方案";
-      if (countdownWrap) countdownWrap.hidden = false;
-      if (countdownLabel) countdownLabel.textContent = "距首发价截止";
-      if (countdownValue) countdownValue.textContent = formatRemain(LAUNCH_END - now);
-    } else {
-      setTierState("regular", ["launch"]);
-      if (currentStagePill) currentStagePill.textContent = "当前阶段：日常价";
-      if (currentStageSummary) currentStageSummary.textContent = "日常价 ¥129（单个注册码 · 默认 2 台电脑 · 含 1 次换绑）";
-      if (purchasePriceHint) purchasePriceHint.textContent = "日常价 ¥129";
-      if (heroPricingBtnText) heroPricingBtnText.textContent = "日常价 ¥129 · 查看价格方案";
-      if (countdownWrap) countdownWrap.hidden = true;
-    }
-  }
-
-  updatePricingStage();
-  window.setInterval(updatePricingStage, 1000);
-
-  // 4. 联系 QQ 一键复制
+  // 3. 联系 QQ 一键复制
   const copyQqBtn = document.getElementById("copyQqBtn");
   const qqCopyFeedback = document.getElementById("qqCopyFeedback");
   let qqFeedbackTimer = null;
@@ -292,7 +193,7 @@
     });
   }
 
-  // 5. 收款码点击放大 Lightbox
+  // 4. 收款码点击放大 Lightbox
   const qrModal = document.getElementById("qrModal");
   const qrModalImg = document.getElementById("qrModalImg");
   const qrModalTitle = document.getElementById("qrModalTitle");
