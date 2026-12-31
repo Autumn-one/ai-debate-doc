@@ -357,6 +357,7 @@ a {
   border-radius: 999px;
   background: #10b981;
   box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+  flex-shrink: 0;
 }
 
 .hero-title {
@@ -1524,6 +1525,12 @@ a {
 @media (max-width: 480px) {
   .container {
     width: calc(100% - 28px);
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    padding: 6px 12px;
+    gap: 7px;
   }
 
   .hero-actions {
